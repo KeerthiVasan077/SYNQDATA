@@ -61,7 +61,7 @@ export function QueryResultCard({
       }
     }
     if (token) {
-      const url = `${window.location.origin}/reports/${token}`;
+      const url = `${window.location.origin}/report/${token}`;
       await navigator.clipboard?.writeText(url).catch(() => {});
       setCopiedShare(true);
       setTimeout(() => setCopiedShare(false), 2200);
@@ -139,7 +139,7 @@ export function QueryResultCard({
               </button>
               {shareToken && (
                 <Link
-                  href={`/reports/${shareToken}`}
+                  href={`/report/${shareToken}`}
                   className="inline-flex items-center gap-1 rounded-lg border border-indigo-200 bg-indigo-50 px-2.5 py-1 text-xs font-semibold text-indigo-700 hover:bg-indigo-100"
                 >
                   <ExternalLink className="h-3.5 w-3.5" />
