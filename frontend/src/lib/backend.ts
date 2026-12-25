@@ -9,7 +9,8 @@ import type {
   SchemaResponse,
 } from "./types";
 
-const BACKEND_URL = process.env.BACKEND_URL || "http://127.0.0.1:8000";
+const BACKEND_URL =
+  process.env.FASTAPI_URL || process.env.BACKEND_URL || "http://127.0.0.1:8000";
 
 async function backendFetch<T>(path: string, init?: RequestInit): Promise<T> {
   const res = await fetch(`${BACKEND_URL}${path}`, {
