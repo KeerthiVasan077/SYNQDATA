@@ -7,17 +7,17 @@ export function resolveLanguageModel(): LanguageModel {
   const modelOverride = process.env.LLM_MODEL?.trim();
 
   if (process.env.AI_GATEWAY_API_KEY || process.env.VERCEL_OIDC_TOKEN) {
-    return gateway(modelOverride || "google/gemini-2.5-flash");
+    return gateway(modelOverride || "google/gemini-3.5-flash-lite");
   }
 
   const geminiKey =
     process.env.GOOGLE_GENERATIVE_AI_API_KEY || process.env.GEMINI_API_KEY;
   if (geminiKey) {
     if (process.env.GOOGLE_GENERATIVE_AI_API_KEY) {
-      return google(modelOverride || "gemini-2.5-flash");
+      return google(modelOverride || "gemini-3.5-flash-lite");
     }
     const customGoogle = createGoogleGenerativeAI({ apiKey: geminiKey });
-    return customGoogle(modelOverride || "gemini-2.5-flash");
+    return customGoogle(modelOverride || "gemini-3.5-flash-lite");
   }
 
   if (process.env.OPENAI_API_KEY) {
