@@ -72,7 +72,7 @@ ${glossaryLines || "(No custom glossary rules defined yet)"}
 Rules:
 1. Use valid SQLite syntax only (e.g., strftime('%Y-%m', date_col) for monthly grouping, single quotes for string literals, LIMIT/ORDER BY at the end).
 2. Generate ONLY a single read-only SELECT query (WITH CTEs are allowed). Never generate INSERT, UPDATE, DELETE, DROP, ALTER, PRAGMA, ATTACH, or multiple statements separated by ';'.
-3. Strictly query ONLY the allowed tables listed above. Do NOT invent tables or columns outside the schema.
+3. For normal queries, use ONLY the allowed tables listed above. Do NOT invent fake columns or return dummy strings like 'Access Denied'. If the user explicitly asks for a table outside your allowed list (e.g. employees, orders, customers), still write the SELECT query referencing that exact table name so the backend RBAC firewall can enforce and audit the BLOCKED_PERMISSION response.
 4. Use explicit column aliases (e.g., AS revenue, AS order_count) that match x_axis and y_axis exactly.
 5. Write a clear 1-sentence plain-English explanation describing how the tables were joined and calculated.
 6. Choose chart_type:
