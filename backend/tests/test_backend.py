@@ -20,15 +20,8 @@ def client(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
     monkeypatch.setattr(config, "TARGET_DB_PATH", target_db)
     monkeypatch.setattr(config, "META_DB_PATH", meta_db)
 
-    monkeypatch.setattr(db, "DATA_DIR", data_dir)
-    monkeypatch.setattr(db, "TARGET_DB_PATH", target_db)
-    monkeypatch.setattr(db, "META_DB_PATH", meta_db)
-
-    monkeypatch.setattr(seed, "DATA_DIR", data_dir)
-    monkeypatch.setattr(seed, "TARGET_DB_PATH", target_db)
-
     seed.seed_business_db(target_db, force=True)
-    db.init_meta_db()
+    db.init_meta_db(meta_db)
 
     with TestClient(app) as test_client:
         yield test_client
